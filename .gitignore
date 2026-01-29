@@ -1,0 +1,19 @@
+# Terraform
+.terraform/
+terraform/.terraform/
+*.tfstate
+*.tfstate.backup
+
+# SSH / keys
+*.pem
+terra-key
+terra-key.pub
+
+# Node / misc
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store
+
+
