@@ -1,11 +1,15 @@
+//this is using "Shared" Global Trusted Pipeline Libraries via git repo link.
 @Library('Shared') _
 pipeline {
+    //agent label is "any" beacuse there is no worker node 
     agent {label 'Node'}
-    
+
+    //setting environment as sonar to check the quality.
     environment{
         SONAR_HOME = tool "Sonar"
     }
-    
+
+    //checks that valid parameters are given or not
     parameters {
         string(name: 'FRONTEND_DOCKER_TAG', defaultValue: '', description: 'Setting docker image for latest push')
         string(name: 'BACKEND_DOCKER_TAG', defaultValue: '', description: 'Setting docker image for latest push')
@@ -21,6 +25,8 @@ pipeline {
                 }
             }
         }
+
+        //if something comes unexpected then it cleans before building the code
         stage("Workspace cleanup"){
             steps{
                 script{
@@ -28,7 +34,8 @@ pipeline {
                 }
             }
         }
-        
+
+        //passing the git url and branch via calling code_checkout from the shared library
         stage('Git: Code Checkout') {
             steps {
                 script{
@@ -36,7 +43,8 @@ pipeline {
                 }
             }
         }
-        
+
+        //trivy scan
         stage("Trivy: Filesystem scan"){
             steps{
                 script{
@@ -45,6 +53,7 @@ pipeline {
             }
         }
 
+        //OWASP dep check with key word. 
         stage("OWASP: Dependency check"){
             steps{
                 script{
